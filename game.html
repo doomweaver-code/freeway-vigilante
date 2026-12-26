@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freeway Vigilante • Signal</title>
+  <meta name="application-name" content="Freeway Vigilante">
+  <meta name="description" content="Freeway Vigilante is a top-down arcade driving game. Link timed radio relays in Signal or cruise endlessly in Free Drive.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="world"></canvas>
+  <header id="hud" hidden>
+    <div class="cluster">
+      <div class="gauge speed"><strong id="speed"></strong><small>MPH</small></div>
+      <div class="gauge tank"><strong id="fuel"></strong><small>Nitro</small></div>
+    </div>
+    <div class="route"><i class="icon road"></i><small id="relay"></small><strong id="range"></strong></div>
+    <div id="life"><i class="icon heart"></i><small>HP <strong id="hp"></strong></small><div class="meter"><div id="health"></div></div></div>
+    <div id="signal"><i class="icon radio"></i><small>Signal <strong id="seconds"></strong></small><div class="meter"><div id="charge"></div></div></div>
+  </header>
+  <output id="spur" hidden></output>
+  <output id="notice"></output>
+  <aside hidden aria-label="Equipment">
+    <button data-key="KeyQ"><i class="icon oil"></i><b>Q</b> Oil <small>Ready</small></button>
+    <button data-key="KeyE"><i class="icon smoke"></i><b>E</b> Smoke <small>Ready</small></button>
+    <button data-key="KeyC"><i class="icon spikes"></i><b>C</b> Spikes <small>Ready</small></button>
+    <button data-key="KeyX"><i class="icon rocket"></i><b>X</b> Missile <small>Ready</small></button>
+    <button data-key="Space"><i class="icon fire"></i><b>Space</b> Twin Fire <small>Hold</small></button>
+    <button data-key="ShiftLeft"><i class="icon nitro"></i><b>Shift</b> Nitro <small id="boost">Ready</small></button>
+  </aside>
+  <main>
+    <section>
+      <small class="station">KDRY <span>97.3 FM</span></small>
+      <h1 class="title"><img src="/freeway-vigilante.png" width="1167" height="520" alt="Freeway Vigilante"></h1>
+      <p hidden></p>
+      <fieldset>
+        <legend>Choose mode</legend>
+        <label><input type="radio" name="mode" value="signal" checked>
+          <i class="icon radio"></i>
+          <span>Signal<small>Timed relays</small></span>
+        </label>
+        <label><input type="radio" name="mode" value="free">
+          <i class="icon road"></i>
+          <span>Free Drive<small>Endless driving</small></span>
+        </label>
+      </fieldset>
+      <footer><button disabled>Loading...</button></footer>
+    </section>
+    <div class="keys"><span><b>W</b> Gas</span><span><b>A</b><b>D</b> Steer</span><span><b>S</b> Brake</span><span><b>Shift</b> Nitro</span><span><b>Space</b> / <b>F</b> Twin Fire</span><span><b>X</b> Missile</span><span><b>C</b> Spikes</span><span><b>Q</b> Oil / <b>E</b> Smoke: tap or charge &amp; release</span><span><b>R</b> Restart</span></div>
+  </main>
+  <button id="menu" hidden>Menu<small>Esc</small></button>
+  <button id="music" aria-pressed="true"><i class="icon note"></i><b>M</b> Music <span id="musicState">on</span></button>
+  <nav hidden><div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div>
+    <div><button data-key="ArrowDown">Brake</button><button data-key="ArrowUp">Gas</button></div></nav>
+  <script src="/effekseer/effekseer.min.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
